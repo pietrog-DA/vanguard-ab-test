@@ -5,7 +5,7 @@ An analysis of an A/B test run by **Vanguard**, a US investment management compa
 **Team Hufflepuff:** Pariya, Pietro, Yurii · Ironhack Data Analytics Bootcamp, Module 2
 
 - 📊 **Tableau dashboard:** [Tableau Public](https://public.tableau.com/app/profile/pariya.lakani/viz/vanguard_dashboard_final/vanguard_executive_dashboard)
-- 🖥️ **Interactive Streamlit app:** [streamlit_app/](streamlit_app/) (built by Pietro, see [below](#interactive-streamlit-app))
+- 🖥️ **Interactive Streamlit app:** [streamlit/](streamlit/) (built by Pietro, see [below](#interactive-streamlit-app))
 - 📋 **Project board:** [Trello](https://trello.com/b/7HOtFWhm/hufflepuffteam)
 - 🎤 **Presentation:** [Google Slides](https://docs.google.com/presentation/d/1qYbaWaDLsKi3lk0Xy46ItwtnvLfmSy2G/edit?usp=sharing&ouid=109599469251149380786&rtpof=true&sd=true)
 
@@ -88,7 +88,7 @@ The typical client is **middle-aged (average age about 47)** and a **long-standi
 
 ## Interactive Streamlit App
 
-An interactive dashboard built by **Pietro** with **Streamlit** and **Plotly** ([original repo](https://github.com/pietroguido90-design/Streamlit_project_final)).
+An interactive dashboard built by **Pietro** with **Streamlit** and **Plotly** ([original repo](https://github.com/pietrog-DA/Streamlit_project_final)).
 
 It lets you filter by **experimental group, age group and gender**, and explore:
 - Completion rate vs. the 5 pp target
@@ -124,9 +124,7 @@ You can also download the filtered data as a CSV from the sidebar.
 vanguard-ab-test/
 ├── README.md
 ├── requirements.txt
-├── data/
-│   ├── raw/          # original datasets
-│   └── clean/        # cleaned CSVs + merged file for Tableau
+├── data/             # cleaned client demographics and test/control assignment
 ├── notebooks/
 │   ├── 01_data_cleaning.ipynb
 │   ├── 02_client_profile.ipynb
@@ -140,12 +138,11 @@ vanguard-ab-test/
 │   ├── 10_hypothesis_redesign_by_age.ipynb
 │   ├── 11_design_effectiveness.ipynb
 │   └── 12_experiment_duration.ipynb
-├── tableau/
-│   └── vanguard-ab-test-dashboard_final.twbx
-└── streamlit_app/
+├── Tableau/
+│   └── vanguard_dashboard_final.twbx
+└── streamlit/
     ├── VanguardsAPP.py              # Streamlit dashboard
-    ├── requirements.txt             # packages for the app
-    └── vanguard_tableau_final.csv   # data used by the app
+    └── requirements.txt             # packages for the app
 ```
 
 | Notebooks | What they cover |
@@ -171,8 +168,11 @@ jupyter notebook
 Run `01_data_cleaning.ipynb` first to create the cleaned files, then open any other notebook.
 
 ### Streamlit app
+The app reads `vanguard_tableau_final.csv` (44 MB), which is kept with the standalone app in [Streamlit_project_final](https://github.com/pietrog-DA/Streamlit_project_final). The easiest way to run it:
+
 ```bash
-cd streamlit_app
+git clone https://github.com/pietrog-DA/Streamlit_project_final.git
+cd Streamlit_project_final
 pip install -r requirements.txt
 streamlit run VanguardsAPP.py
 ```
@@ -186,5 +186,5 @@ The app opens in your browser (usually at `http://localhost:8501`).
 | Name | GitHub |
 |---|---|
 | Pariya | [pari14830](https://github.com/pari14830) |
-| Pietro | [pietroguido90-design](https://github.com/pietroguido90-design) |
+| Pietro | [pietrog-DA](https://github.com/pietrog-DA) |
 | Yurii | [yurii-slbv](https://github.com/yurii-slbv) |
